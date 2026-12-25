@@ -1,0 +1,23 @@
+name = "ravel-telemetry"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+# Set workers_dev = true for default *.workers.dev URL, or configure your own
+# Cloudflare custom domain route below.
+workers_dev = false
+
+# Uncomment and replace with your own Cloudflare-managed domain route:
+# routes = [
+#   { pattern = "t.yourdomain.com", custom_domain = true }
+# ]
+
+# Anonymous usage beacon sink. Write-only into Analytics Engine.
+[[analytics_engine_datasets]]
+binding = "USAGE"
+dataset = "ravel_usage_v1"
+
+# Native per-IP rate limiter. 60 requests / 60s per source IP.
+[[unsafe.bindings]]
+name = "BEACON_LIMIT"
+type = "ratelimit"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }

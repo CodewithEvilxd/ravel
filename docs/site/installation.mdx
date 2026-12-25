@@ -1,0 +1,48 @@
+---
+title: "Installation"
+description: "Install Ravel from the official website on macOS, Linux, or Windows."
+icon: "download"
+---
+
+## Install
+
+Official Ravel installers and direct downloads are available only from [ravel.vercel.app). Ravel is not distributed through Homebrew, WinGet, npm, or GitHub Releases.
+
+<Tabs>
+  <Tab title="macOS / Linux">
+    ```bash
+    curl -fsSL https://ravel.vercel.app | bash
+    ```
+
+    The installer detects your platform and architecture, downloads from `dl.ravel.vercel.app and verifies the artifact checksum before installation.
+  </Tab>
+  <Tab title="Windows">
+    ```powershell
+    irm https://ravel.vercel.app | iex
+    ```
+
+    You can also download the Windows setup wizard or portable ZIP from the [official download page](https://ravel.vercel.app).
+  </Tab>
+  <Tab title="Desktop app">
+    Download the macOS, Linux, or Windows desktop app from [ravel.vercel.app).
+  </Tab>
+</Tabs>
+
+## Add a key
+
+```bash
+ravel --set-key anthropic sk-ant-...
+```
+
+Ravel also supports other cloud providers and local models. See the [current provider documentation](https://ravel.vercel.app).
+
+## Launch
+
+```bash
+cd your-project
+ravel
+```
+
+<Card title="Current Ravel documentation" href="https://ravel.vercel.app" icon="book">
+  Read the maintained installation, provider, and quickstart guides on the Ravel website.
+</Card>

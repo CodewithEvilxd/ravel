@@ -1,0 +1,128 @@
+---
+title: "Hearth — Remote control [experimental]"
+description: "Reach your Ravel from Telegram or Discord. (Experimental — expect rough edges.)"
+icon: "mobile"
+---
+
+Hearth turns your running Ravel into a remote coding agent. Send prompts from your phone, approve edits with inline buttons, keep coding from anywhere.
+
+Your code never leaves your host. Hearth only opens outbound connections to messaging platforms.
+
+## Start in 4 steps
+
+<Steps>
+  <Step title="Start the daemon">
+    ```bash
+    ravel hearth start
+    ```
+    Leave this running. It listens on a UNIX socket (`0600` permissions, local only).
+  </Step>
+
+  <Step title="Create a bot and store the token">
+    Create a bot on [@BotFather](https://t.me/BotFather) (Telegram) or the [Discord Developer Portal](https://discord.com/developers/applications).
+
+    ```bash
+    # pipe the token — never appears in ps output:
+    cat token.txt | ravel hearth login telegram:<botId>
+    ```
+  </Step>
+
+  <Step title="Pair your chat">
+    ```bash
+    ravel hearth pair telegram:<botId> --issue
+    # prints a 6-character code
+    ```
+    DM your bot and type:
+    ```
+    /pair ABC123
+    ```
+  </Step>
+
+  <Step title="Talk">
+    Any message you send the bot now goes to your forge. Tool calls that need approval arrive as inline buttons — tap Approve or Deny.
+  </Step>
+</Steps>
+
+## Commands (in the chat)
+
+| Command | What it does |
+|---------|--------------|
+| `/pair <code>` | Redeem a pairing code |
+| `/new [label]` | Open a new tab (max 5) |
+| `/tab [id]` | List or switch tabs |
+| `/stop` | Abort the current turn |
+| `/close [id]` | Close a tab |
+| `/help` | Show commands |
+
+Plain text becomes a prompt to the active tab.
+
+## CLI reference
+
+```bash
+ravel hearth start                               # run the daemon
+ravel hearth status                              # daemon health + paired chats
+ravel hearth login <surface>:<id> [token]        # store a bot token
+ravel hearth pair <surface>:<id> --issue         # mint a pairing code
+ravel hearth pair <surface>:<id> <code>          # redeem from CLI
+ravel hearth unpair <surface>:<id> <chatId>      # revoke a chat
+ravel hearth doctor                              # diagnose setup
+ravel hearth logs [--follow]                     # tail daemon log
+```
+
+Inside Ravel, `/hearth` opens the settings panel with the same controls.
+
+## Always-on (service)
+
+Run Hearth as a background service so your forge is reachable even after logout:
+
+```bash
+# macOS (launchd) / Linux (systemd) — auto-detected
+ravel hearth install        # install service
+ravel hearth install --now  # install and start
+```
+
+Check status and surface owner at any time: `ravel hearth status`.
+
+## Surfaces
+
+| Surface | Platform | Identity |
+|---------|----------|----------|
+| **Telegram** | Any OS | Bot + numeric `from.id` allowlist |
+| **Discord** | Any OS | Bot + user `snowflake` allowlist |
+
+Unknown senders are silently dropped — their existence is not revealed.
+
+## Security
+
+Hearth layers several protections on top of Ravel's existing hook system:
+
+<CardGroup cols={2}>
+  <Card title="Identity allowlist" icon="shield">
+    Only paired identities can send. Unknown senders are dropped.
+  </Card>
+  <Card title="Approval prompts" icon="hand">
+    Destructive tool calls (edit, shell, git) arrive as tap-to-approve buttons.
+  </Card>
+  <Card title="Secret redaction" icon="eye-slash">
+    Bot tokens, API keys, PATs, AWS keys, bearer tokens — auto-redacted from all logs.
+  </Card>
+  <Card title="Read denylist" icon="ban">
+    `.env`, `*.pem`, `~/.ssh/**`, `~/.aws/credentials` — blocked before every read.
+  </Card>
+  <Card title="Sandboxed caps" icon="box">
+    Optional: route destructive ops through Docker with `caps: "sandboxed"`.
+  </Card>
+  <Card title="Bot tokens in keychain" icon="key">
+    Tokens live in macOS Keychain / Linux secret-tool. Never in plain config.
+  </Card>
+</CardGroup>
+
+## Config
+
+Default config lives at `~/.ravel/hearth.json`. Most users never edit it — the CLI manages everything. For advanced setups (multiple chats, read denylists, capability caps), see the [config schema](https://github.com/codewithevilxd/ravel/blob/main/src/hearth/config.ts).
+
+## Non-goals
+
+- **No cloud.** Hearth is "reach your host" — not a hosted service. Your machine must be running.
+- **No WhatsApp.** Terms of service forbid it.
+- **No concurrent writers.** Reads ok across chats; writes are single-owner per tab.

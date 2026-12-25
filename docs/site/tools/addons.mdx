@@ -1,0 +1,81 @@
+---
+title: "Addons"
+description: "Optional bundled components — CLIProxyAPI and Neovim — fetched on demand."
+icon: "puzzle-piece"
+---
+
+Addons are opt-in components that ship outside the main binary. They're downloaded the first time you ask for them, recorded in your global config, and managed entirely from the CLI.
+
+Two addons today:
+
+| Addon | What it gets you | Approx size |
+|-------|------------------|-------------|
+| `proxy` | [CLIProxyAPI](https://github.com/router-for-me/CLIProxyAPI) — local LLM relay that lets you route Claude, GPT, Gemini, and Grok through your existing chat subscriptions instead of API keys. | ~25 MB |
+| `neovim` | Bundled Neovim binary for the embedded editor panel, when you don't want to install Neovim system-wide. | ~15 MB |
+
+Neither is required. The default install ships neither.
+
+## First-run wizard
+
+On first launch in a TTY, Ravel offers to install both. Skip and re-run later — your choice is remembered.
+
+```bash
+# Skip the prompt in CI / non-interactive shells
+RAVEL_NO_PROMPT=1 ravel
+```
+
+## CLI
+
+```bash
+ravel addon list                       # show state (installed / version / path)
+ravel addon install proxy              # install the proxy addon
+ravel addon install neovim             # install bundled neovim
+ravel addon remove proxy               # uninstall (leaves system PATH copies alone)
+ravel addon update neovim              # reinstall latest
+ravel addon --help                     # full usage
+```
+
+Both positional (`ravel addon …`) and flag (`ravel --addon …`) forms work. `list`, `ls`, `--list`, `-l` are all equivalent.
+
+## Install locations
+
+| Path | What |
+|------|------|
+| `~/.ravel/bin/cli-proxy-api` | proxy binary symlink (Windows: `.exe` under `%LOCALAPPDATA%\Ravel\bin`) |
+| `~/.ravel/bin/nvim` | neovim binary symlink |
+| `~/.ravel/installs/cliproxyapi-<version>/` | versioned proxy install |
+| `~/.ravel/installs/nvim-<version>/` | versioned neovim install |
+
+Install records live under `addons` in `~/.ravel/config.json`:
+
+```json
+{
+  "addons": {
+    "proxy":  { "installed": true, "version": "1.4.2", "installedAt": "2025-01-15T12:00:00Z" },
+    "neovim": { "installed": true, "installedAt": "2025-01-15T12:00:00Z" }
+  }
+}
+```
+
+## System binaries
+
+If `cli-proxy-api` or `nvim` is already on your `PATH` (Homebrew, apt, scoop, etc.), Ravel picks it up automatically — you don't need the addon at all. `addon install` will still vendor a separate copy under `~/.ravel/bin` to insulate against PATH changes; `addon remove` only removes what ravel vendored, never your system install.
+
+## Environment variables
+
+| Variable | Purpose |
+|----------|---------|
+| `RAVEL_AUTO_INSTALL_ADDONS` | Comma-separated list to install automatically (`proxy,neovim`). |
+| `RAVEL_PROXY_VERSION` | Pin a specific CLIProxyAPI version on install. |
+| `RAVEL_NO_PROMPT` | Set to `1` to skip the first-run addon wizard. |
+
+## Proxy quickstart
+
+```bash
+ravel addon install proxy
+ravel                # then inside the TUI:
+/proxy login             # add a Claude / GPT / Gemini / Grok / Antigravity subscription
+/proxy status            # see active accounts
+```
+
+See the [Proxy provider](/providers/overview#enterprise) entry for how the relay shows up in `/models`.

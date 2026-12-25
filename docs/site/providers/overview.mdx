@@ -1,0 +1,92 @@
+---
+title: "Providers"
+description: "21 built-in LLM providers, plus any OpenAI-compatible API."
+icon: "plug"
+---
+
+Ravel ships 21 built-in providers. Set one key and go.
+
+## Cloud
+
+| Provider | Setup | Get a key |
+|----------|-------|-----------|
+| **Anthropic** | `ravel --set-key anthropic sk-ant-...` | [console.anthropic.com](https://console.anthropic.com) |
+| **OpenAI** | `ravel --set-key openai sk-...` | [platform.openai.com](https://platform.openai.com) |
+| **Google** | `ravel --set-key google ...` | [aistudio.google.com](https://aistudio.google.com) |
+| **xAI** | `ravel --set-key xai xai-...` | [console.x.ai](https://console.x.ai) |
+| **Groq** | `ravel --set-key groq gsk_...` | [console.groq.com](https://console.groq.com) |
+| **DeepSeek** | `ravel --set-key deepseek sk-...` | [platform.deepseek.com](https://platform.deepseek.com) |
+| **Mistral** | `ravel --set-key mistral ...` | [console.mistral.ai](https://console.mistral.ai) |
+| **Fireworks** | `ravel --set-key fireworks ...` | [fireworks.ai](https://fireworks.ai) |
+| **MiniMax** | `ravel --set-key minimax ...` | [platform.minimaxi.com](https://platform.minimaxi.com) |
+
+## Gateways (one key, many models)
+
+| Provider | What you get | Get a key |
+|----------|--------------|-----------|
+| **LLM Gateway** | One key for every major model, up to 30% off frontier | [llmgateway.io](https://llmgateway.io/dashboard) |
+| **OpenRouter** | 200+ models | [openrouter.ai](https://openrouter.ai) |
+| **Vercel AI Gateway** | Unified gateway | [vercel.com/ai-gateway](https://vercel.com/ai-gateway) |
+
+## Subscription-based
+
+| Provider | Use | Setup |
+|----------|-----|-------|
+| **[GitHub Copilot](/providers/copilot)** | Your Copilot subscription | OAuth token from IDE |
+| **Codex** | ChatGPT subscription | `/codex login` inside Ravel |
+| **GitHub Models** | Free with any GitHub PAT | `ravel --set-key github-models ghp_...` |
+
+## Local (free)
+
+| Provider | Setup |
+|----------|-------|
+| **Ollama** | Auto-detected at `localhost:11434`. Set `OLLAMA_HOST` to override. |
+| **LM Studio** | Auto-detected at `localhost:1234`. Set `LM_STUDIO_URL` to override. |
+| **OpenCode Go** | `ravel --set-key opencode-go ...` |
+| **OpenCode Zen** | `ravel --set-key opencode-zen ...` |
+
+## Enterprise
+
+| Provider | Setup |
+|----------|-------|
+| **Bedrock** | `export AWS_ACCESS_KEY_ID=... AWS_SECRET_ACCESS_KEY=... AWS_REGION=us-east-1` |
+| **Proxy** | Local CLIProxyAPI relay — routes Claude, GPT, Gemini, Grok, Antigravity via your existing chat subscriptions. Install the addon (`ravel addon install proxy`), then `/proxy login`. See [addons](/tools/addons). |
+
+## LLM Gateway
+
+One key for every major model — Claude, GPT, Gemini, Grok, Llama, Qwen — up to 30% off frontier pricing.
+
+1. Get a key at [llmgateway.io](https://llmgateway.io/dashboard).
+2. Save it:
+
+```bash
+ravel --set-key llmgateway sk-...
+```
+
+3. Launch Ravel, press `Ctrl+L`, pick any model.
+
+## OpenRouter
+
+200+ models behind a single key, including frontier and open-weight.
+
+1. Get a key at [openrouter.ai/keys](https://openrouter.ai/keys).
+2. Save it:
+
+```bash
+ravel --set-key openrouter sk-or-...
+```
+
+3. Launch Ravel, press `Ctrl+L`, pick any model.
+
+## Anything else
+
+Any OpenAI-compatible API works via [custom providers](/providers/custom) — one block of config, no code.
+
+## Switching models
+
+Inside Ravel, press `Ctrl+L` to pick a provider and model. Assign different models to different tasks with `/router` (cheap model for search, strong for code).
+
+```bash
+ravel --list-providers              # see what's configured
+ravel --list-models anthropic       # see available models for one provider
+```

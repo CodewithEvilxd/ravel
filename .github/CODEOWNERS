@@ -1,0 +1,25 @@
+# Ravel code owners.
+
+# Default — every file requires maintainer review unless overridden below.
+* @codewithevilxd
+
+# Core apps
+/apps/cli/src/core/intelligence/       @codewithevilxd
+/apps/cli/src/core/agents/             @codewithevilxd
+/apps/cli/src/core/context/manager.ts  @codewithevilxd
+/apps/cli/src/core/prompts/            @codewithevilxd
+/apps/cli/src/core/memory/recall.ts    @codewithevilxd
+/apps/cli/src/core/compaction/         @codewithevilxd
+/apps/cli/src/hearth/                  @codewithevilxd
+/apps/desktop/                         @codewithevilxd
+/apps/telemetry/                       @codewithevilxd
+
+# Build & infra
+/infra/                                @codewithevilxd
+/.github/workflows/                    @codewithevilxd
+/package.json                          @codewithevilxd
+
+# Docs & legal
+/docs/                                 @codewithevilxd
+/LICENSE                               @codewithevilxd
+/CODEOWNERS                            @codewithevilxd
